@@ -43,6 +43,7 @@ public class OrderStateMachine : MassTransitStateMachine<OrderState>
 
         During(ProcessingPayment,
             When(PaymentProcessed)
+                .Then(context => context.Saga.PaymentIntentId = context.Message.PaymentIntentId)
                 .PublishAsync(context => context.Init<ReserveInventory>(new
                 {
                     OrderId = context.Saga.CorrelationId
