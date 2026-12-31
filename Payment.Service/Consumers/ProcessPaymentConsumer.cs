@@ -1,7 +1,7 @@
 using MassTransit;
 using Message.Contracts;
 
-namespace Inventory.Service.Consumers;
+namespace Payment.Service.Consumers;
 
 public class ProcessPaymentConsumer : IConsumer<ProcessPayment>
 {

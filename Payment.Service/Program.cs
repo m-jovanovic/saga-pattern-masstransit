@@ -1,5 +1,5 @@
-using Inventory.Service.Consumers;
 using MassTransit;
+using Payment.Service.Consumers;
 
 var builder = WebApplication.CreateBuilder(args);
 
