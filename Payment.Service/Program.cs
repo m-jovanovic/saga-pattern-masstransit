@@ -8,6 +8,7 @@ builder.Services.AddOpenApi();
 builder.Services.AddMassTransit(x =>
 {
     x.AddConsumer<ProcessPaymentConsumer>();
+    x.AddConsumer<RefundPaymentConsumer>();
 
     x.UsingRabbitMq((context, cfg) =>
     {
