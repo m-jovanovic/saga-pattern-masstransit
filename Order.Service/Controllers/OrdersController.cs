@@ -34,5 +34,5 @@ public class OrdersController : ControllerBase
 public class SubmitOrderRequest
 {
     public decimal Total { get; set; }
-    public string Email { get; set; }
+    public string Email { get; set; } = string.Empty;
 }

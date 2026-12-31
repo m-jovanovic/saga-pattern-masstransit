@@ -6,7 +6,7 @@ namespace Order.Service.Sagas;
 public class OrderState : SagaStateMachineInstance
 {
     public Guid CorrelationId { get; set; }
-    public string CurrentState { get; set; }
+    public string CurrentState { get; set; } = string.Empty;
 
     public decimal OrderTotal { get; set; }
     public string? PaymentIntentId { get; set; }
@@ -75,13 +75,13 @@ public class OrderStateMachine : MassTransitStateMachine<OrderState>
         SetCompletedWhenFinalized();
     }
 
-    public State ProcessingPayment { get; private set; }
-    public State ReservingInventory { get; private set; }
-    public State Completed { get; private set; }
-    public State Failed { get; private set; }
+    public State ProcessingPayment { get; private set; } = null!;
+    public State ReservingInventory { get; private set; } = null!;
+    public State Completed { get; private set; } = null!;
+    public State Failed { get; private set; } = null!;
 
-    public Event<OrderSubmitted> OrderSubmitted { get; private set; }
-    public Event<PaymentProcessed> PaymentProcessed { get; private set; }
-    public Event<InventoryReserved> InventoryReserved { get; private set; }
-    public Event<OrderFailed> OrderFailed { get; private set; }
+    public Event<OrderSubmitted> OrderSubmitted { get; private set; } = null!;
+    public Event<PaymentProcessed> PaymentProcessed { get; private set; } = null!;
+    public Event<InventoryReserved> InventoryReserved { get; private set; } = null!;
+    public Event<OrderFailed> OrderFailed { get; private set; } = null!;
 }

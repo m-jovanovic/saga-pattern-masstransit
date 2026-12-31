@@ -4,7 +4,7 @@ public record OrderSubmitted
 {
     public Guid OrderId { get; init; }
     public decimal Total { get; init; }
-    public string Email { get; init; }
+    public string Email { get; init; } = string.Empty;
 }
 
 public record ProcessPayment
@@ -16,7 +16,7 @@ public record ProcessPayment
 public record PaymentProcessed
 {
     public Guid OrderId { get; init; }
-    public string PaymentIntentId { get; init; }
+    public string PaymentIntentId { get; init; } = string.Empty;
 }
 
 public record ReserveInventory
@@ -43,5 +43,5 @@ public record OrderConfirmed
 public record OrderFailed
 {
     public Guid OrderId { get; init; }
-    public string Reason { get; init; }
+    public string Reason { get; init; } = string.Empty;
 }
